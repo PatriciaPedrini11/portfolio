@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Portifólio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#0d1d2a",
+                        "background": "#0f141b",
+                        "on-tertiary": "#223240",
+                        "surface-container-high": "#252a32",
+                        "tertiary-fixed-dim": "#b8c8da",
+                        "on-secondary-fixed-variant": "#464747",
+                        "surface-dim": "#0f141b",
+                        "on-primary-container": "#797a7f",
+                        "surface-variant": "#30353d",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#d4e4f6",
+                        "on-primary-fixed-variant": "#45474b",
+                        "tertiary-container": "#000d19",
+                        "on-error-container": "#ffdad6",
+                        "inverse-surface": "#dee2ec",
+                        "primary": "#c6c6cc",
+                        "secondary": "#c6c6c6",
+                        "on-surface-variant": "#c6c6cb",
+                        "on-secondary-container": "#b8b8b8",
+                        "primary-container": "#0a0c10",
+                        "inverse-primary": "#5d5e63",
+                        "on-primary-fixed": "#1a1c20",
+                        "on-secondary": "#2f3131",
+                        "outline-variant": "#45474b",
+                        "tertiary": "#b8c8da",
+                        "surface-bright": "#343941",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "secondary-fixed": "#e3e2e2",
+                        "on-error": "#690005",
+                        "surface-container-highest": "#30353d",
+                        "surface": "#0f141b",
+                        "on-background": "#dee2ec",
+                        "surface-container": "#1b2027",
+                        "on-tertiary-container": "#6c7c8c",
+                        "surface-container-low": "#171c23",
+                        "error-container": "#93000a",
+                        "on-surface": "#dee2ec",
+                        "secondary-container": "#484949",
+                        "surface-tint": "#c6c6cc",
+                        "on-primary": "#2f3035",
+                        "primary-fixed": "#e2e2e8",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "surface-container-lowest": "#090f15",
+                        "on-tertiary-fixed-variant": "#394857",
+                        "outline": "#909095",
+                        "inverse-on-surface": "#2c3138"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-lg": "160px",
+                        "unit": "8px",
+                        "stack-md": "80px",
+                        "margin-desktop": "80px",
+                        "container-max": "1440px",
+                        "margin-mobile": "24px",
+                        "gutter": "32px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["JetBrains Mono"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1.4", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "display-lg": ["84px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        :root {
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+
+        body {
+            background-color: #0f141b;
+            color: #dee2ec;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(184, 200, 218, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-card {
+            background: rgba(27, 32, 39, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(144, 144, 149, 0.2);
+        }
+
+        .project-image-container img {
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .project-card:hover .project-image-container img {
+            transform: scale(1.08);
+        }
+
+        .project-card .overlay {
+            background: linear-gradient(to top, rgba(15, 20, 27, 0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .project-card:hover .overlay {
+            opacity: 1;
+        }
+
+        .hero-text {
+            background: linear-gradient(180deg, #c6c6cc 0%, #797a7f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .magnetic {
+            transition: transform 0.2s cubic-bezier(0.33, 1, 0.68, 1);
+            display: inline-block;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="font-body-md text-body-md selection:bg-primary selection:text-on-primary">
+    <!-- Navegação Superior -->
+    <header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-outline-variant/10">
+        <div
+            class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center h-20">
+            <a class="font-headline-md text-headline-md font-bold text-primary tracking-tighter" href="#"></a>
+            <nav class="hidden md:flex items-center gap-10">
+                <a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md transition-all duration-300 ease-in-out"
+                    href="#work">Projetos</a>
+                <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 font-body-md text-body-md"
+                    href="#about">Sobre</a>
+                <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 font-body-md text-body-md"
+                    href="#services">Capacidades</a>
+                <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 font-body-md text-body-md"
+                    href="#contact">Contato</a>
+            </nav>
+            <a href="https://wa.me/5517997597604?text=Olá,%20vi%20seu%20portfólio%20e%20gostaria%20de%20falar%20com%20você!"
+                target="_blank" rel="noopener noreferrer"
+                class="magnetic bg-primary text-on-primary px-6 py-2 rounded-full font-label-sm text-label-sm font-bold hover:scale-105 transition-transform duration-300 inline-block">
+                Vamos conversar
+            </a>
+        </div>
+    </header>
+    <main class="relative z-10">
+        <!-- Seção Principal -->
+        <section
+            class="min-h-screen flex flex-col justify-center items-center text-center px-margin-mobile pt-32 pb-stack-md">
+            <h1 class="reveal font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg hero-text mb-6"
+                style="transition-delay: 100ms;">
+                PATRÍCIA PEDRINI
+            </h1>
+            <p class="reveal font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12"
+                style="transition-delay: 300ms;">
+                Estudante de Sistemas para Internet, atualmente no quinto semestre. Tenho muito interesse na área de
+                front-end e gosto de criar interfaces bem feitas, com foco em boa usabilidade e experiência visual.
+                Pretendo seguir carreira na área. </p>
+            <div class="reveal" style="transition-delay: 500ms;">
+                <a class="magnetic inline-flex items-center gap-4 bg-primary text-on-primary px-10 py-4 font-label-sm text-label-sm rounded-full transition-all duration-300 hover:shadow-[0_0_40px_rgba(184,200,218,0.15)] group"
+                    href="#work">
+                    Ver Trabalhos
+                    <span class="material-symbols-outlined transition-transform group-hover:translate-x-1"
+                        data-icon="arrow_forward">arrow_forward</span>
+                </a>
+            </div>
+            <!-- Fundo -->
+            <div class="absolute inset-0 -z-10 overflow-hidden">
+                <div class="absolute top-[20%] left-[10%] w-[40vw] h-[40vw] bg-tertiary/5 rounded-full blur-[120px]">
+                </div>
+                <div
+                    class="absolute bottom-[20%] right-[10%] w-[30vw] h-[30vw] bg-tertiary/5 rounded-full blur-[120px]">
+                </div>
+            </div>
+        </section>
+        <!-- Sobre -->
+        <section class="py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="about">
+            <div class="grid md:grid-cols-12 gap-gutter items-center">
+                <div class="md:col-span-8">
+                    <span
+                        class="font-label-sm text-label-sm text-outline block mb-8 uppercase tracking-[0.2em] reveal">Visão
+                        de Criação</span>
+                    <h2
+                        class="reveal font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary leading-tight">
+                        Desenvolvo interfaces que unem usabilidade e estética, buscando sempre experiências que
+                        funcionem bem e também sejam visualmente marcantes.
+                    </h2>
+                </div>
+                <div class="md:col-span-4 mt-12 md:mt-0 flex justify-end">
+                    <div class="glass-card p-10 rounded-xl max-w-sm reveal" style="transition-delay: 200ms;">
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                            Uno design e código para criar experiências fluidas, dinâmicas e focadas em uma boa
+                            usabilidade. </p>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Seção de Projetos em Destaque -->
+        <section class="py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="work">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+                <div class="reveal">
+                    <span
+                        class="font-label-sm text-label-sm text-outline block mb-4 uppercase tracking-[0.2em]">Portfolio</span>
+                    <h3
+                        class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">
+                        Projetos Selecionados</h3>
+                </div>
+                <p class="reveal font-label-sm text-label-sm text-outline max-w-[200px]">2024 — PRESENTE</p>
+            </div>
+            <div class="space-y-stack-md">
+                <!-- Projeto 1 -->
+                <article class="project-card reveal group cursor-pointer">
+
+                    <a href="https://www.figma.com/site/4OirkfvVdZPB2jgHgW1vfy/Aula-Estremote---Atualizada?node-id=0-1&t=QVM2vBfOUL86mwTr-1"
+                        target="_blank" class="block">
+
+                        <div
+                            class="project-image-container relative overflow-hidden rounded-xl bg-surface-container-high mb-8 border border-outline-variant/20">
+                            <img alt=""
+                                class="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-700 pointer-events-none"
+                                src="img/tela_app_eventos.png" />
+
+                            <div class="overlay absolute inset-0 pointer-events-none"></div>
+
+                        </div>
+
+                    </a>
+
+                    <div class="flex flex-col md:flex-row justify-between items-start gap-4">
+                        <div>
+                            <h4 class="font-headline-md text-headline-md text-primary mb-2">
+                                Aplicativo de Divulgação de Eventos
+                            </h4>
+                            <div class="flex gap-2">
+                                <span
+                                    class="bg-surface-container-high px-3 py-1 rounded font-label-sm text-label-sm text-on-surface-variant border border-outline-variant/30 uppercase">
+                                    Prototipação de Interface
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </article>
+                <!-- Projeto 2 -->
+                <article class="project-card reveal group cursor-pointer">
+                    <a href="projetos/jogo_da_velha/index.html" target="_blank" class="block">
+                        <div
+                            class="project-image-container relative overflow-hidden rounded-xl bg-surface-container-high mb-8 border border-outline-variant/20">
+                            <img src="img/jogo_da_velha.png"
+                                class="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-700"
+                                alt="Jogo da Velha">
+
+                            <div class="overlay absolute inset-0"></div>
+                        </div>
+                    </a>
+
+                    <div class="flex justify-between items-start mt-4">
+                        <div>
+                            <h4 class="font-headline-md text-headline-md text-primary mb-2">
+                                Jogo da Velha
+                            </h4>
+                            <div class="flex gap-2">
+                                <span
+                                    class="bg-surface-container-high px-3 py-1 rounded font-label-sm text-label-sm text-on-surface-variant border border-outline-variant/30 uppercase">
+                                    Jogo Interativo em JavaScript
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </article>
+                <!-- Projeto 3 -->
+                <article class="project-card reveal group cursor-pointer" style="transition-delay: 200ms;">
+                    <a href="projetos/Projeto Granja Site/index.html" target="_blank" class="block">
+                        <div
+                            class="project-image-container relative overflow-hidden rounded-xl bg-surface-container-high mb-8 border border-outline-variant/20">
+                            <img alt=""
+                                class="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-700"
+                                src="img/site_granja.jpg" />
+                            <div class="overlay absolute inset-0"></div>
+                        </div>
+                    </a>
+                    <div class="flex flex-col md:flex-row justify-between items-start gap-4">
+                        <div>
+                            <h4 class="font-headline-md text-headline-md text-primary mb-2">Site Granja Mais</h4>
+                            <div class="flex gap-2">
+                                <span
+                                    class="bg-surface-container-high px-3 py-1 rounded font-label-sm text-label-sm text-on-surface-variant border border-outline-variant/30 uppercase">
+                                    HTML & CSS Puro</span>
+                            </div>
+                        </div>
+                </article>
+            </div>
+        </section>
+        <!-- Seção de Habilidades -->
+        <section class="py-stack-lg bg-surface-container-lowest" id="services">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="mb-20 reveal">
+                    <span
+                        class="font-label-sm text-label-sm text-outline block mb-4 uppercase tracking-[0.2em]">Experiência</span>
+                    <h3
+                        class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">
+                        Habilidades</h3>
+                </div>
+                <div class="grid md:grid-cols-2 gap-stack-md">
+                    <div class="reveal">
+                        <h4
+                            class="font-headline-md text-headline-md text-primary mb-10 border-b border-outline-variant/20 pb-4">
+                            Técnicas</h4>
+                        <div class="flex flex-wrap gap-4">
+                            <span
+                                class="bg-surface-container px-6 py-3 rounded-full border border-outline-variant/20 font-body-md text-body-md hover:bg-surface-variant transition-colors duration-300">HTML</span>
+
+                            <span
+                                class="bg-surface-container px-6 py-3 rounded-full border border-outline-variant/20 font-body-md text-body-md hover:bg-surface-variant transition-colors duration-300">CSS</span>
+
+                            <span
+                                class="bg-surface-container px-6 py-3 rounded-full border border-outline-variant/20 font-body-md text-body-md hover:bg-surface-variant transition-colors duration-300">JavaScript</span>
+
+                            <span
+                                class="bg-surface-container px-6 py-3 rounded-full border border-outline-variant/20 font-body-md text-body-md hover:bg-surface-variant transition-colors duration-300">React</span>
+
+                            <span
+                                class="bg-surface-container px-6 py-3 rounded-full border border-outline-variant/20 font-body-md text-body-md hover:bg-surface-variant transition-colors duration-300">PostgreSQL</span>
+
+                            <span
+                                class="bg-surface-container px-6 py-3 rounded-full border border-outline-variant/20 font-body-md text-body-md hover:bg-surface-variant transition-colors duration-300">Python</span>
+
+                            <span
+                                class="bg-surface-container px-6 py-3 rounded-full border border-outline-variant/20 font-body-md text-body-md hover:bg-surface-variant transition-colors duration-300">Java</span>
+                        </div>
+                    </div>
+                    <div class="reveal" style="transition-delay: 200ms;">
+                        <h4
+                            class="font-headline-md text-headline-md text-primary mb-10 border-b border-outline-variant/20 pb-4">
+                            Criativas/Design</h4>
+                        <div class="flex flex-wrap gap-4">
+
+                            <span
+                                class="bg-surface-container px-6 py-3 rounded-full border border-outline-variant/20 font-body-md text-body-md hover:bg-surface-variant transition-colors duration-300">Prototipação</span>
+
+                            <span
+                                class="bg-surface-container px-6 py-3 rounded-full border border-outline-variant/20 font-body-md text-body-md hover:bg-surface-variant transition-colors duration-300">Figma</span>
+
+                            <span
+                                class="bg-surface-container px-6 py-3 rounded-full border border-outline-variant/20 font-body-md text-body-md hover:bg-surface-variant transition-colors duration-300">Photoshop</span>
+
+                            <span
+                                class="bg-surface-container px-6 py-3 rounded-full border border-outline-variant/20 font-body-md text-body-md hover:bg-surface-variant transition-colors duration-300">Canva</span>
+
+                            <span
+                                class="bg-surface-container px-6 py-3 rounded-full border border-outline-variant/20 font-body-md text-body-md hover:bg-surface-variant transition-colors duration-300">CorelDRAW</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Seção Contato -->
+        <section class="py-stack-lg px-margin-mobile md:px-margin-desktop text-center" id="contact">
+            <div class="max-w-4xl mx-auto">
+                <span
+                    class="font-label-sm text-label-sm text-outline block mb-8 uppercase tracking-[0.2em] reveal">Contato</span>
+                <h2
+                    class="reveal font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-16">
+                    Transformando ideias em interfaces que funcionam e <span
+                        class="italic text-outline">encantam</span>.
+                </h2>
+                <a class="reveal font-headline-lg-mobile md:font-headline-lg text-headline-lg text-primary hover:text-outline transition-colors duration-500 underline underline-offset-[12px] decoration-1"
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=patriciapedrini084@gmail.com&su=Contato pelo portfólio&body=Olá, vi seu portfólio e gostaria de falar com você."
+                    target="_blank">
+                    patriciapedrini084@gmail.com
+                </a>
+                <div class="flex justify-center gap-12 mt-24 reveal" style="transition-delay: 200ms;">
+                    <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest"
+                        href="https://www.linkedin.com/in/patricia-pedrini-03503b2b7/" target="_blank"
+                        rel="noopener noreferrer">LinkedIn</a>
+                    <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest"
+                         href="https://github.com/PatriciaPedrini11" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest"
+                        href="https://www.instagram.com/paty_pedrini?igsh=ZmE4MmhsczI4ZDlk&utm_source=qr"
+                        target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest"
+                        href="https://wa.me/5517997597604?text=Olá,%20vi%20seu%20portfólio%20e%20gostaria%20de%20falar%20com%20você!"
+                        target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Rodapé-->
+    <footer class="w-full border-t border-outline-variant/10 bg-surface-container-lowest relative z-10">
+        <div
+            class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-md flex justify-center items-center">
+            <p class="font-label-sm text-label-sm text-outline opacity-80 uppercase text-center">
+                © 2024 Patrícia Pedrini - Todos os direitos reservados
+            </p>
+        </div>
+    </footer>
+    <script>
+        //Revelar animações 
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        //Rolagem suave para links de navegação interna
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        //Efeito de sobreposição para botões
+        const magnetics = document.querySelectorAll('.magnetic');
+        magnetics.forEach(el => {
+            el.addEventListener('mousemove', function (e) {
+                const pos = el.getBoundingClientRect();
+                const x = e.clientX - pos.left - pos.width / 2;
+                const y = e.clientY - pos.top - pos.height / 2;
+                el.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+            });
+            el.addEventListener('mouseleave', function () {
+                el.style.transform = 'translate(0, 0)';
+            });
+        });
+
+        // Gradiente de fundo dinâmico ao mover o mouse
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+
+            document.documentElement.style.setProperty('--mouse-x', `${x}%`);
+            document.documentElement.style.setProperty('--mouse-y', `${y}%`);
+        });
+    </script>
+</body>
+
+</html>

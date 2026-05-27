@@ -1,0 +1,299 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: #FFFFED;
+    color: #000;
+}
+
+/* Cabeçalho */
+header {
+    background-color: #80843B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 30px 80px;
+}
+
+header .logo {
+    position: absolute;
+    left: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+header .logo img {
+    height: 70px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 50px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 18px;
+}
+
+nav ul li a:hover {
+    font-size: 20px;     
+    transition: 0.4s ease;  
+}
+
+/* Seção inicial */
+.intro {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.intro h2 {
+    color: #4f5826;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.intro p {
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Empresa */
+.empresa {
+    background-color: #D5D689;
+    padding: 40px 80px;
+    text-align: center;
+}
+
+.empresa h3 {
+    color: #4f5826;
+    font-size: 24px;
+    margin-bottom: 25px;
+    font-weight: bolder;
+}
+
+.empresa-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    justify-content: center;
+}
+
+.empresa img {
+    width: 45%;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.empresa .texto {
+    max-width: 500px;
+    text-align: justify;
+}
+
+.empresa .texto p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.empresa button {
+    background-color: #4f5826;
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-left: 180px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.empresa button:hover {
+    background-color: #657031; 
+    transform: scale(1.05);    
+    transition: all 0.4s ease; 
+}
+
+/* Diferenciais */
+.diferenciais {
+    background-color: #f3f1d6;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.diferenciais h3 {
+    color: #4f5826;
+    font-size: 16px;
+    margin-top: -20px;
+}
+
+.diferenciais h4 {
+    font-size: 22px;
+    margin: 10px 0 25px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: #E9EAB2;
+    width: 300px;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+.card img {
+    height: 50px;
+    margin-bottom: 15px;
+}
+
+.card h5 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Trabalho */
+.trabalho {
+    background-color: #D5D689;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.trabalho h3 {
+    color: #4f5826;
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+.trabalho .imagens {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.trabalho img {
+    width: 340px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.trabalho p {
+    margin-top: 10px;
+    max-width: 320px;
+}
+
+/* Compromisso */
+.compromisso {
+    background-color: #faf9ea;
+    text-align: center;
+    padding: 60px 30px;
+}
+
+.compromisso img {
+    height: 90px;
+    margin-bottom: 1s0px;
+    margin-top: -30px;
+}
+
+.compromisso p {
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* Rodapé */
+footer {
+    background-color: #80843B;
+    color: #fff;
+    padding: 50px 80px 20px;
+}
+
+.footer-conteudo {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.footer-logo {
+    max-width: 250px;
+}
+
+.footer-logo img {
+    height: 70px;
+    margin-bottom: 15px;
+}
+
+.footer-logo p {
+    line-height: 1.5;
+    margin-bottom: 15px;
+    font-weight: lighter;
+
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.social a img {
+  height: 35px;
+  display: block;
+}
+
+#youtube {
+    height: 45px;
+    margin-top: 10px;
+}
+
+.footer-links h5 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.footer-links a {
+    color: #fff;
+    display: block;
+    text-decoration: none;
+    margin-bottom: 8px;
+}
+
+.footer-links p {
+    font-size: 16px;
+}
+
+.copyright {
+    text-align: center;
+    margin-top: 40px;
+    border-top: 1px solid #D5D689;
+    padding-top: 20px;
+    font-size: 14px;
+}

@@ -1,0 +1,110 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f2f2f2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+h1{
+  margin-bottom: 15px;
+}
+
+#menu {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#menu button {
+  padding: 10px 20px;
+  margin: 0 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  background-color: #666;
+  color: white;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+#menu button:hover {
+  background-color: #444;
+}
+
+#tabuleiro {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.celula {
+  width: 100px;
+  height: 100px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #444;
+  border: 2px solid #000;
+}
+
+/* Remove bordas externas */
+.celula:nth-child(1),
+.celula:nth-child(2),
+.celula:nth-child(3) {
+  border-top: none;
+}
+
+.celula:nth-child(1),
+.celula:nth-child(4),
+.celula:nth-child(7) {
+  border-left: none;
+}
+
+.celula:nth-child(7),
+.celula:nth-child(8),
+.celula:nth-child(9) {
+  border-bottom: none;
+}
+
+.celula:nth-child(3),
+.celula:nth-child(6),
+.celula:nth-child(9) {
+  border-right: none;
+}
+
+#mensagem {
+  margin-top: 20px;
+  font-size: 1.5rem;
+  color: #666;
+  font-weight: bold;
+}
+
+#botao-reiniciar {
+  display: none;
+  margin-top: 15px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border: none;
+  background-color: #008000;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+#botao-reiniciar:hover {
+  background-color: #027202;
+}
